@@ -1,20 +1,78 @@
 
-:root {
-  font-family: Inter, Arial, sans-serif;
-  color: #e2e8f0;
-  background: #0a0f1c;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
+/* ========================================
+   CHARELL PETERKIN — DESIGN SYSTEM
+   ======================================== */
+
+:root {
+  /* Core colors */
+  --background: #07090f;
+  --surface: #0d111c;
+  --surface-light: #151b2b;
+
+  /* Brand colors */
+  --primary: #8b5cf6;
+  --primary-light: #c4b5fd;
+  --secondary: #22d3ee;
+
+  /* Typography colors */
+  --text-primary: #f8fafc;
+  --text-secondary: #a1aabd;
+  --text-muted: #78849a;
+
+  /* Interface colors */
+  --border: rgba(148, 163, 184, 0.15);
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --error: #fb7185;
+
+  /* Gradients */
+  --gradient: linear-gradient(
+    110deg,
+    #c4b5fd,
+    #8b5cf6,
+    #22d3ee
+  );
+
+  /* Typography */
+  --font-body: 'Inter', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  /* Border radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  /* Animation */
+  --transition-fast: 150ms ease;
+  --transition-normal: 300ms ease;
+  --transition-slow: 600ms ease;
+
+  /* Global settings */
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background: var(--background);
+  color-scheme: dark;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-
-  --background: #0a0f1c;
-  --surface: #111827;
-  --primary: #5eead4;
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --border: #1e293b;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+/* ========================================
+   GLOBAL RESET
+   ======================================== */
 
 * {
   box-sizing: border-box;
@@ -22,6 +80,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 100px;
 }
 
 body {
@@ -30,23 +89,87 @@ body {
   min-height: 100vh;
 }
 
+#root {
+  width: 100%;
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+}
+
 a {
   color: inherit;
   text-decoration: none;
 }
 
-button {
+button, input, textarea, select {
   font: inherit;
+}
+
+button {
   cursor: pointer;
 }
 
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ========================================
+   ACCESSIBILITY
+   ======================================== */
+
 a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--primary);
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--secondary);
   outline-offset: 5px;
 }
 
 ::selection {
   background: var(--primary);
-  color: var(--background);
+  color: white;
+}
+
+/* ========================================
+   CUSTOM SCROLLBAR
+   ======================================== */
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #37304d;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* ========================================
+   REDUCED MOTION SUPPORT
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
