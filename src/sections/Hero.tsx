@@ -75,14 +75,14 @@ export default function Hero() {
               the interface.
             </motion.h2>
 
-            <p className="hero-description">
-              ServiceNow Certified System Administrator
-              and application developer with a background
-              in software engineering, quality assurance,
-              and financial services. I build intelligent
-              applications that transform complex problems
-              into intuitive, reliable solutions.
-            </p>
+          <p className="hero-description">
+            ServiceNow Certified System Administrator and
+            application developer focused on enterprise
+            technology, software engineering, intelligent
+            automation, and system integrations. I transform
+            complex technical challenges into scalable,
+            reliable, and intuitive digital solutions.
+          </p>
 
             <div className="hero-capabilities">
               {capabilities.map(({ icon: Icon, label }) => (
