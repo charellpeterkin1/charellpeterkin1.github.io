@@ -118,46 +118,6 @@ section[id] {
   box-shadow: 0 0 10px rgba(251, 191, 36, 0.4);
 }
 
-/* ========================================
-   FOOTER
-   ======================================== */
-
-.app-footer {
-  border-top: 1px solid var(--border);
-  background: var(--background);
-}
-
-.footer-container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  max-width: 1600px;
-  margin: 0 auto;
-  padding: 35px 6%;
-}
-
-.footer-brand {
-  font-family: var(--font-display);
-  font-size: 30px;
-  font-weight: 700;
-  letter-spacing: -2px;
-}
-
-.footer-brand span {
-  color: var(--primary);
-}
-
-.footer-container p {
-  color: var(--text-muted);
-  font-size: 12px;
-}
-
-.footer-copyright {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-muted);
-}
 
 /* ========================================
    RESPONSIVE LAYOUT
@@ -172,8 +132,4 @@ section[id] {
     min-height: 300px;
   }
 
-  .footer-container {
-    flex-direction: column;
-    text-align: center;
-  }
 }

@@ -23,6 +23,8 @@ import type {
   ContactMethod,
 } from '../data/contact'
 
+import '../styles/Contact.css'
+
 const contactIcons = {
   email: Mail,
   linkedin: Network,
