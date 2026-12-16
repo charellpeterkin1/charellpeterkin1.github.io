@@ -1,0 +1,73 @@
+
+export type ContactMethodType =
+  | 'email'
+  | 'linkedin'
+  | 'github'
+  | 'resume'
+
+export interface ContactMethod {
+  id: ContactMethodType
+  label: string
+  description: string
+  href: string
+  external: boolean
+  accent: string
+}
+
+export interface ContactProfile {
+  name: string
+  initials: string
+  location: string
+  workPreference: string
+  specialization: string
+  available: boolean
+  availabilityLabel: string
+  introduction: string
+}
+
+export const contactProfile: ContactProfile = {
+  name: 'Charell Peterkin',
+  initials: 'CP',
+  location: 'New York City, USA',
+  workPreference: 'Remote / NYC Hybrid',
+  specialization: 'ServiceNow & Software Engineering',
+  available: true,
+  availabilityLabel: 'Available for opportunities',
+  introduction:
+    'Open to opportunities in enterprise technology, ServiceNow development, software engineering, and innovative technical solutions. I welcome conversations about building meaningful applications, solving complex problems, and collaborating with forward-thinking teams.',
+}
+
+export const contactMethods: ContactMethod[] = [
+  {
+    id: 'email',
+    label: 'Email',
+    description: 'Start a conversation',
+    href: '',
+    external: false,
+    accent: '#8b5cf6',
+  },
+  {
+    id: 'linkedin',
+    label: 'LinkedIn',
+    description: 'Connect professionally',
+    href: '',
+    external: true,
+    accent: '#60a5fa',
+  },
+  {
+    id: 'github',
+    label: 'GitHub',
+    description: 'Explore my repositories',
+    href: 'https://github.com/charellpeterkin1',
+    external: true,
+    accent: '#c084fc',
+  },
+  {
+    id: 'resume',
+    label: 'Resume',
+    description: 'View my professional experience',
+    href: '',
+    external: true,
+    accent: '#22d3ee',
+  },
+]
