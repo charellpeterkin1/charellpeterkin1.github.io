@@ -1824,3 +1824,369 @@
     animation: none;
   }
 }
+
+/* ========================================
+   ENGINEERING LAB / COMMAND CENTER
+   ======================================== */
+
+.engineering-lab {
+  position: relative;
+  padding: 110px 24px;
+  background: var(--background);
+  scroll-margin-top: 90px;
+}
+
+.engineering-lab-container {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.engineering-lab-intro {
+  max-width: 800px;
+  margin-bottom: 40px;
+}
+
+.engineering-lab-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 20px;
+  color: var(--primary-light);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.engineering-lab-intro h2 {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.15;
+  letter-spacing: -2px;
+}
+
+.engineering-lab-intro h2 span {
+  color: var(--primary-light);
+  background: var(--gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.engineering-lab-subtitle {
+  margin-top: 16px;
+  color: var(--text-primary);
+  font-size: clamp(16px, 2vw, 22px);
+}
+
+.engineering-lab-description {
+  max-width: 720px;
+  margin-top: 18px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* Command center shell */
+
+.pulse-command-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 24px;
+  background: #090c14;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
+}
+
+.pulse-command-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.pulse-command-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pulse-command-logo {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  background: rgba(139, 92, 246, 0.12);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  border-radius: 12px;
+  color: var(--primary-light);
+}
+
+.pulse-command-identity h3 {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+.pulse-command-identity span {
+  display: block;
+  margin-top: 5px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.pulse-command-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.pulse-system-online {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #4ade80;
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.pulse-system-online i {
+  width: 7px;
+  height: 7px;
+  background: #4ade80;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(74, 222, 128, 0.6);
+}
+
+.pulse-reset-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px;
+  background: var(--surface-light);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.pulse-reset-button:hover {
+  border-color: var(--primary);
+  color: var(--primary-light);
+}
+
+/* Simulation guide */
+
+.pulse-command-guide {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 18px;
+  background: rgba(139, 92, 246, 0.05);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: 10px;
+}
+
+.pulse-command-guide > svg {
+  flex-shrink: 0;
+  color: var(--primary-light);
+}
+
+.pulse-command-guide strong {
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.pulse-command-guide p {
+  margin-top: 6px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Error feedback */
+
+.pulse-command-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  background: rgba(251, 113, 133, 0.08);
+  border: 1px solid rgba(251, 113, 133, 0.35);
+  border-radius: 8px;
+  color: #fb7185;
+  font-size: 12px;
+}
+
+.pulse-command-error svg {
+  flex-shrink: 0;
+}
+
+.pulse-command-error span {
+  flex: 1;
+}
+
+.pulse-command-error button {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* Dashboard metrics */
+
+.pulse-dashboard {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.pulse-dashboard-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.pulse-dashboard-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.pulse-dashboard-card-top span {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.pulse-dashboard-card-top svg {
+  flex-shrink: 0;
+}
+
+.pulse-dashboard-card strong {
+  font-family: var(--font-display);
+  font-size: 36px;
+  line-height: 1;
+}
+
+.pulse-dashboard-card p {
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Integrated application layout */
+
+.pulse-infrastructure-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.8fr)
+    minmax(300px, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.pulse-engineering-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px;
+}
+
+.pulse-command-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.engineering-lab-disclaimer {
+  max-width: 800px;
+  margin: 24px auto 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* Responsive application layout */
+
+@media (max-width: 1100px) {
+  .pulse-infrastructure-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .pulse-engineering-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .engineering-lab {
+    padding: 70px 16px;
+  }
+
+  .pulse-command-shell {
+    padding: 12px;
+    gap: 16px;
+    border-radius: 16px;
+  }
+
+  .pulse-dashboard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .pulse-dashboard-card {
+    padding: 15px;
+  }
+
+  .pulse-dashboard-card strong {
+    font-size: 27px;
+  }
+
+  .pulse-command-header {
+    padding: 10px 4px 18px;
+  }
+
+  .pulse-command-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .engineering-lab-intro h2 {
+    letter-spacing: -1px;
+  }
+}
+
+@media (max-width: 380px) {
+  .pulse-dashboard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
