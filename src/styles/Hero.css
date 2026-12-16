@@ -567,3 +567,29 @@
     border-bottom: 1px solid var(--border);
   }
 }
+
+/* ========================================
+   RESUME DOWNLOAD
+   ======================================== */
+
+.hero-actions {
+  flex-wrap: wrap;
+}
+
+.hero-resume-button {
+  color: var(--secondary);
+  border-color: rgba(34, 211, 238, 0.35);
+  background: rgba(34, 211, 238, 0.04);
+}
+
+.hero-resume-button:hover {
+  color: var(--secondary);
+  border-color: var(--secondary);
+  background: rgba(34, 211, 238, 0.10);
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.12);
+}
+
+.hero-resume-button svg {
+  flex-shrink: 0;
+}
+

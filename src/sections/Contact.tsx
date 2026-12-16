@@ -5,7 +5,7 @@ import {
   Mail,
   Network,
   Code2,
-  FileText,
+  Download,
   ArrowUpRight,
   MapPin,
   BriefcaseBusiness,
@@ -17,6 +17,7 @@ import {
 import {
   contactProfile,
   contactMethods,
+  resumeFilename,
 } from '../data/contact'
 
 import type {
@@ -29,7 +30,7 @@ const contactIcons = {
   email: Mail,
   linkedin: Network,
   github: Code2,
-  resume: FileText,
+  resume: Download,
 }
 
 function ContactCard({
@@ -47,6 +48,11 @@ function ContactCard({
     <motion.a
       className="contact-card"
       href={method.href}
+      download={
+        method.id === 'resume'
+          ? resumeFilename
+          : undefined
+      }
       style={accentStyle}
       target={method.external ? '_blank' : undefined}
       rel={

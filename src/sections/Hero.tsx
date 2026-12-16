@@ -3,6 +3,7 @@ import { motion } from 'motion/react'
 import {
   ArrowUpRight,
   ArrowDown,
+  Download,
   MapPin,
   GitBranch,
   BriefcaseBusiness,
@@ -12,6 +13,11 @@ import {
 } from 'lucide-react'
 
 import ParticleNetwork from '../components/ParticleNetwork'
+import {
+  resumeUrl,
+  resumeFilename,
+} from '../data/contact'
+
 import '../styles/Hero.css'
 
 const metrics = [
@@ -115,6 +121,18 @@ export default function Hero() {
                   <ArrowDown size={17} />
                   </motion.a>
 
+            
+              <motion.a
+                href={resumeUrl}
+                download={resumeFilename}
+                className="hero-secondary-button hero-resume-button"
+                whileHover={{ y: -3 }}
+                whileTap={{ scale: 0.98 }}
+              >
+                Download Resume
+                <Download size={17} aria-hidden="true" />
+              </motion.a>
+
             </div>
 
             <div className="hero-meta">
@@ -127,7 +145,7 @@ export default function Hero() {
               <span className="hero-meta-divider" />
 
               <a
-                href="https://github.com/CharellP"
+                href="https://github.com/charellpeterkin1"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub profile"

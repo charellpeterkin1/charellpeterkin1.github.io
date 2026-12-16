@@ -37,6 +37,11 @@ export const contactProfile: ContactProfile = {
     'Open to opportunities in enterprise technology, ServiceNow development, software engineering, and innovative technical solutions. I welcome conversations about building meaningful applications, solving complex problems, and collaborating with forward-thinking teams.',
 }
 
+export const resumeFilename = 'Charell-Peterkin-Resume.pdf'
+
+export const resumeUrl =
+  `${import.meta.env.BASE_URL}resume/${resumeFilename}`
+
 export const contactMethods: ContactMethod[] = [
   {
     id: 'email',
@@ -64,10 +69,10 @@ export const contactMethods: ContactMethod[] = [
   },
   {
     id: 'resume',
-    label: 'Resume',
-    description: 'View my professional experience',
-    href: '',
-    external: true,
+    label: 'Download Resume',
+    description: 'Download my professional resume (PDF)',
+    href: resumeUrl,
+    external: false,
     accent: '#22d3ee',
   },
 ]
