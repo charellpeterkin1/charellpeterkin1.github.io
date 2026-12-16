@@ -15,6 +15,7 @@ import '../styles/Footer.css'
 const footerLinks = [
   { label: 'Home', href: '#home' },
   { label: 'Work', href: '#projects' },
+  { label: 'Engineering Lab', href: '#engineering-lab' },
   { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
   { label: 'Certifications', href: '#certifications' },

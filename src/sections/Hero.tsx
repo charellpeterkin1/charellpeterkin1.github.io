@@ -96,24 +96,24 @@ export default function Hero() {
             <div className="hero-actions">
 
               <motion.a
-                href="#projects"
-                className="hero-primary-button"
-                whileHover={{ y: -3 }}
-                whileTap={{ scale: 0.98 }}
+                  href="#engineering-lab"
+                  className="hero-primary-button"
+                  whileHover={{ y: -3 }}
+                  whileTap={{ scale: 0.98 }}
               >
-                Explore my work
-                <ArrowUpRight size={19} />
+               Launch PULSE Command Center
+              <ArrowUpRight size={19} />
               </motion.a>
 
-              <motion.a
-                href="#about"
-                className="hero-secondary-button"
-                whileHover={{ y: -3 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                Discover my story
-                <ArrowDown size={17} />
-              </motion.a>
+                <motion.a
+                  href="#projects"
+                  className="hero-secondary-button"
+                   whileHover={{ y: -3 }}
+                   whileTap={{ scale: 0.98 }}
+                >
+                   Explore my work
+                  <ArrowDown size={17} />
+                  </motion.a>
 
             </div>
 
