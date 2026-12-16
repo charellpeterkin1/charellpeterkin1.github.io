@@ -4,18 +4,11 @@ import { MotionConfig } from 'motion/react'
 import Navbar from './components/Navbar'
 import Hero from './sections/Hero'
 import Projects from './sections/Projects'
+import About from './sections/About'
 
 import './App.css'
 
 const upcomingSections = [
-  {
-    id: 'about',
-    number: '02',
-    eyebrow: 'BEHIND THE CODE',
-    title: 'The engineer behind the interface.',
-    description:
-      'Curiosity, technical precision, and a passion for solving complex problems through technology.',
-  },
   {
     id: 'skills',
     number: '03',
@@ -58,6 +51,8 @@ function App() {
           <Hero />
 
           <Projects />
+
+          <About />
 
            {upcomingSections.map((section) => (
             <section

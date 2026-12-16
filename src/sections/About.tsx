@@ -12,6 +12,7 @@ import {
   Target,
   BookOpen,
 } from 'lucide-react'
+import '../styles/About.css'
 
 const engineeringDomains = [
   {
