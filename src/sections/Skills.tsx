@@ -12,6 +12,7 @@ import {
   Terminal,
   ArrowUpRight,
 } from 'lucide-react'
+import '../styles/Skills.css'
 
 const serviceNowSkills = [
   'GlideRecord',

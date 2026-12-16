@@ -1,0 +1,342 @@
+
+/* ========================================
+   TECHNICAL SKILLS SECTION
+   ======================================== */
+
+.skills-section {
+  position: relative;
+  overflow: hidden;
+  background: var(--background);
+  border-top: 1px solid var(--border);
+}
+
+.skills-intro {
+  margin-bottom: 48px;
+}
+
+.skills-title-accent {
+  color: var(--primary-light);
+}
+
+/* ========================================
+   SERVICENOW SPECIALIZATION
+   ======================================== */
+
+.skills-specialization {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 28px;
+  padding: 36px;
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(
+      ellipse at top right,
+      rgba(139, 92, 246, 0.12),
+      transparent 65%
+    ),
+    var(--surface);
+}
+
+.specialization-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.specialization-identity {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.specialization-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 68px;
+  height: 68px;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  border-radius: var(--radius-md);
+  background: rgba(139, 92, 246, 0.12);
+  color: var(--primary-light);
+}
+
+.specialization-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--primary-light);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1.8px;
+}
+
+.specialization-identity h3 {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 600;
+  letter-spacing: -1.5px;
+}
+
+.specialization-arrow {
+  flex-shrink: 0;
+  color: var(--primary-light);
+}
+
+.specialization-description {
+  max-width: 780px;
+  margin-bottom: 28px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* ========================================
+   TECHNICAL SKILL TAGS
+   ======================================== */
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-tags li {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--background);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  transition:
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.specialization-tags li {
+  padding: 10px 14px;
+  border-color: rgba(139, 92, 246, 0.22);
+  background: rgba(139, 92, 246, 0.07);
+  color: var(--primary-light);
+}
+
+.specialization-tags li:hover {
+  border-color: var(--primary);
+}
+
+.specialization-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  color: var(--success);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1.2px;
+}
+
+.specialization-status-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 12px rgba(74, 222, 128, 0.4);
+}
+
+/* ========================================
+   SKILLS CATEGORY GRID
+   ======================================== */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 24px;
+}
+
+.skill-category {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 28px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  transition:
+    border-color var(--transition-normal),
+    box-shadow var(--transition-normal);
+}
+
+.skill-category::before {
+  position: absolute;
+  top: 0;
+  right: 28px;
+  left: 28px;
+  height: 2px;
+  background: var(--skill-accent);
+  opacity: 0.65;
+  content: '';
+}
+
+.skill-category:hover {
+  border-color: var(--skill-accent);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+.skill-category-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.skill-category-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--background);
+  color: var(--skill-accent);
+}
+
+.skill-category-number {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.skill-category h3 {
+  margin-bottom: 12px;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+.skill-category-description {
+  margin-bottom: 24px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.skill-category .skill-tags {
+  margin-top: auto;
+}
+
+.skill-category .skill-tags li:hover {
+  border-color: var(--skill-accent);
+  color: var(--skill-accent);
+}
+
+/* ========================================
+   SECTION ENDNOTE
+   ======================================== */
+
+.skills-endnote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 48px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  text-align: center;
+}
+
+.skills-endnote span {
+  width: 40px;
+  height: 1px;
+  flex-shrink: 0;
+  background: var(--border);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 1200px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .skills-intro {
+    margin-bottom: 32px;
+  }
+
+  .skills-specialization {
+    padding: 24px;
+  }
+
+  .specialization-identity {
+    gap: 14px;
+  }
+
+  .specialization-icon {
+    width: 52px;
+    height: 52px;
+  }
+
+  .specialization-icon svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .specialization-label {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .specialization-arrow {
+    display: none;
+  }
+
+  .specialization-description {
+    font-size: 14px;
+  }
+
+  .skills-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .skill-category {
+    padding: 24px;
+  }
+
+  .skill-tags li {
+    padding: 7px 10px;
+    font-size: 10px;
+  }
+
+  .specialization-footer {
+    font-size: 9px;
+    line-height: 1.6;
+  }
+
+  .skills-endnote {
+    gap: 10px;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .skills-endnote span {
+    width: 20px;
+  }
+}
