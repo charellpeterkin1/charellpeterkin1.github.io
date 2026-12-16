@@ -2190,3 +2190,49 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+/* ========================================
+   CMDB TOPOLOGY REFINEMENT
+   ======================================== */
+
+.pulse-topology-canvas {
+  height: 760px;
+}
+
+.pulse-ci-node {
+  width: 220px;
+  min-height: 140px;
+}
+
+.pulse-ci-name {
+  overflow-wrap: anywhere;
+}
+
+.pulse-topology .react-flow__minimap {
+  margin: 12px;
+  opacity: 0.8;
+  transition: opacity 200ms ease;
+}
+
+.pulse-topology .react-flow__minimap:hover {
+  opacity: 1;
+}
+
+.pulse-topology .react-flow__controls {
+  margin: 12px;
+}
+
+@media (max-width: 1100px) {
+  .pulse-topology-canvas {
+    height: 680px;
+  }
+}
+
+@media (max-width: 768px) {
+  .pulse-topology-canvas {
+    height: 500px;
+  }
+
+  .pulse-topology .react-flow__minimap {
+    display: none;
+  }
+}

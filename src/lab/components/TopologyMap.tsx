@@ -292,10 +292,10 @@ export default function TopologyMap({
           nodesConnectable={false}
           deleteKeyCode={null}
           className="dark"
-          minZoom={0.2}
-          maxZoom={1.8}
+          minZoom={0.15}
+          maxZoom={2}
           fitView
-          fitViewOptions={{ padding: 0.2 }}
+          fitViewOptions={{ padding: 0.12, maxZoom: 0.85, }}
         >
           <Background
             variant={BackgroundVariant.Dots}
@@ -309,22 +309,25 @@ export default function TopologyMap({
             showInteractive={false}
           />
 
-          <MiniMap
+         <MiniMap
             position="bottom-right"
+            style={{
+                width: 120,
+                height: 90,
+            }}
             pannable
             zoomable
             nodeColor={(node) => {
              const ci = configurationItems.find(
-                (item) => item.id === node.id,
+            (item) => item.id === node.id,
             )
 
             return ci
-                ? statusColors[ci.status]
-                : '#64748b'
+            ? statusColors[ci.status]
+             : '#64748b'
             }}
-
-            maskColor="rgba(7, 9, 15, 0.75)"
-          />
+             maskColor="rgba(7, 9, 15, 0.75)"
+            />
         </ReactFlow>
       </div>
 

@@ -16,7 +16,7 @@ export const configurationItems: ConfigurationItem[] = [
     owner: 'Human Resources Technology',
     assignmentGroup: 'Business Applications',
     location: 'New York',
-    position: { x: 100, y: 0 },
+    position: { x: 150, y: 0 },
   },
   {
     id: 'ci-002',
@@ -29,7 +29,7 @@ export const configurationItems: ConfigurationItem[] = [
     owner: 'Digital Operations',
     assignmentGroup: 'Payment Operations',
     location: 'New York',
-    position: { x: 500, y: 0 },
+    position: { x: 650, y: 0 },
   },
   {
     id: 'ci-003',
@@ -41,7 +41,7 @@ export const configurationItems: ConfigurationItem[] = [
     environment: 'production',
     owner: 'Application Engineering',
     assignmentGroup: 'Application Support',
-    position: { x: 100, y: 150 },
+    position: { x: 150, y: 220 },
   },
   {
     id: 'ci-004',
@@ -53,7 +53,7 @@ export const configurationItems: ConfigurationItem[] = [
     environment: 'production',
     owner: 'Payment Engineering',
     assignmentGroup: 'Payment Operations',
-    position: { x: 500, y: 150 },
+    position: { x: 650, y: 220 },
   },
   {
     id: 'ci-005',
@@ -66,7 +66,7 @@ export const configurationItems: ConfigurationItem[] = [
     owner: 'Platform Engineering',
     assignmentGroup: 'Integration Services',
     ipAddress: '10.0.1.10',
-    position: { x: 300, y: 300 },
+    position: { x: 400, y: 440 },
   },
   {
     id: 'ci-006',
@@ -80,7 +80,7 @@ export const configurationItems: ConfigurationItem[] = [
     assignmentGroup: 'Infrastructure Operations',
     ipAddress: '10.0.2.15',
     location: 'US-East',
-    position: { x: 0, y: 450 },
+    position: { x: 0, y: 660 },
   },
   {
     id: 'ci-007',
@@ -94,7 +94,7 @@ export const configurationItems: ConfigurationItem[] = [
     assignmentGroup: 'Database Administration',
     ipAddress: '10.0.3.20',
     location: 'US-East',
-    position: { x: 300, y: 450 },
+    position: { x: 400, y: 660 },
   },
   {
     id: 'ci-008',
@@ -108,7 +108,7 @@ export const configurationItems: ConfigurationItem[] = [
     assignmentGroup: 'Cloud Operations',
     ipAddress: '10.0.4.25',
     location: 'US-East',
-    position: { x: 600, y: 450 },
+    position: { x: 800, y: 660 },
   },
   {
     id: 'ci-009',
@@ -122,7 +122,7 @@ export const configurationItems: ConfigurationItem[] = [
     assignmentGroup: 'Network Operations',
     ipAddress: '10.0.0.1',
     location: 'US-East',
-    position: { x: 300, y: 600 },
+    position: { x: 400, y: 880 },
   },
 ]
 
