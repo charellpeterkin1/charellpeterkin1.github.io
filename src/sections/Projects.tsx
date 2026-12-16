@@ -6,6 +6,7 @@ import { Layers3 } from 'lucide-react'
 import ProjectCard from '../components/ProjectCard'
 import { projects } from '../data/projects'
 import type { ProjectCategory } from '../data/projects'
+import '../styles/Projects.css'
 
 type ProjectFilter = 'All Projects' | ProjectCategory
 
