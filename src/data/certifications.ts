@@ -66,6 +66,55 @@ export const certifications: Certification[] = [
     ],
     accent: '#fbbf24',
   },
+  
+  {
+    id: 'servicenow-agentic-ai-executive',
+    name: 'Agentic AI Executive',
+    issuer: 'ServiceNow',
+    category: 'micro-certification',
+    status: 'earned',
+    earnedDate: 'September 9, 2026',
+    description:
+      'ServiceNow micro-certification focused on agentic AI and its role in enterprise transformation.',
+    competencies: [
+      'Agentic AI',
+      'Enterprise AI',
+      'AI Strategy',
+    ],
+    accent: '#c084fc',
+  },
+  {
+    id: 'servicenow-flows',
+    name: 'Flows',
+    issuer: 'ServiceNow',
+    category: 'micro-certification',
+    status: 'earned',
+    earnedDate: 'September 2, 2026',
+    description:
+      'ServiceNow micro-certification focused on flow-based automation and workflow development.',
+    competencies: [
+      'Flow Designer',
+      'Workflow Automation',
+      'Process Automation',
+    ],
+    accent: '#22d3ee',
+  },
+  {
+    id: 'servicenow-welcome',
+    name: 'Welcome to ServiceNow',
+    issuer: 'ServiceNow',
+    category: 'micro-certification',
+    status: 'earned',
+    earnedDate: 'July 7, 2026',
+    description:
+      'ServiceNow micro-certification covering foundational platform concepts and capabilities.',
+    competencies: [
+      'Platform Fundamentals',
+      'ServiceNow Navigation',
+      'Platform Capabilities',
+    ],
+    accent: '#60a5fa',
+  },
 ]
 
 export const certificationStatusLabels: Record<

@@ -21,6 +21,8 @@ import type {
   CertificationStatus,
 } from '../data/certifications'
 
+import '../styles/Certifications.css'
+
 const statusIcons = {
   earned: ShieldCheck,
   'in-progress': BookOpen,
@@ -132,7 +134,9 @@ function CertificationCard({
           !certification.credentialUrl && (
             <span className="credential-footer-label">
               <Award size={16} aria-hidden="true" />
-              PROFESSIONAL CERTIFICATION
+              {certification.category === 'micro-certification'
+                ? 'MICRO-CERTIFICATION'
+                : 'PROFESSIONAL CERTIFICATION'}
             </span>
           )}
 
@@ -165,9 +169,17 @@ function CertificationCard({
 }
 
 export default function Certifications() {
-  const earned = certifications.filter(
-    (credential) => credential.status === 'earned'
-  )
+ const earned = certifications.filter(
+  (credential) =>
+    credential.status === 'earned' &&
+    credential.category === 'professional'
+)
+
+const microCertifications = certifications.filter(
+  (credential) =>
+    credential.status === 'earned' &&
+    credential.category === 'micro-certification'
+)
 
   const inProgress = certifications.filter(
     (credential) =>
@@ -185,6 +197,12 @@ export default function Certifications() {
       title: 'Earned Credentials',
       label: '01 / PROFESSIONAL ACHIEVEMENTS',
       items: earned,
+    },
+    {
+      id: 'micro-certifications',
+      title: 'Micro-certifications',
+      label: '02 / SPECIALIZED KNOWLEDGE',
+      items: microCertifications,
     },
     {
       id: 'in-progress',
@@ -237,45 +255,64 @@ export default function Certifications() {
           </p>
         </motion.div>
 
-        <div className="certification-stats">
+        
+<div className="certification-stats">
 
-          <div className="certification-stat">
-            <ShieldCheck
-              size={24}
-              aria-hidden="true"
-              className="earned-stat-icon"
-            />
+  <div className="certification-stat">
+    <ShieldCheck
+      size={24}
+      aria-hidden="true"
+      className="earned-stat-icon"
+    />
 
-            <div>
-              <span className="certification-stat-value">
-                {String(earned.length).padStart(2, '0')}
-              </span>
+    <div>
+      <span className="certification-stat-value">
+        {String(earned.length).padStart(2, '0')}
+      </span>
 
-              <span className="certification-stat-label">
-                CERTIFICATIONS EARNED
-              </span>
-            </div>
-          </div>
+      <span className="certification-stat-label">
+        MAINLINE CERTIFICATIONS
+      </span>
+    </div>
+  </div>
 
-          <div className="certification-stat">
-            <BookOpen
-              size={24}
-              aria-hidden="true"
-              className="progress-stat-icon"
-            />
+  <div className="certification-stat">
+    <Award
+      size={24}
+      aria-hidden="true"
+      className="micro-stat-icon"
+    />
 
-            <div>
-              <span className="certification-stat-value">
-                {String(inProgress.length).padStart(2, '0')}
-              </span>
+    <div>
+      <span className="certification-stat-value">
+        {String(microCertifications.length).padStart(2, '0')}
+      </span>
 
-              <span className="certification-stat-label">
-                CERTIFICATIONS IN PROGRESS
-              </span>
-            </div>
-          </div>
+      <span className="certification-stat-label">
+        MICRO-CERTIFICATIONS
+      </span>
+    </div>
+  </div>
 
-        </div>
+  <div className="certification-stat">
+    <BookOpen
+      size={24}
+      aria-hidden="true"
+      className="progress-stat-icon"
+    />
+
+    <div>
+      <span className="certification-stat-value">
+        {String(inProgress.length).padStart(2, '0')}
+      </span>
+
+      <span className="certification-stat-label">
+        CERTIFICATIONS IN PROGRESS
+      </span>
+    </div>
+  </div>
+
+</div>
 
         <div className="certification-groups">
           {groups
@@ -290,7 +327,7 @@ export default function Certifications() {
                   <h3>{group.title}</h3>
                 </div>
 
-                <div className="certification-grid">
+                <div className={`certification-grid certification-grid--${group.id}`}>
                   {group.items.map((certification) => (
                     <CertificationCard
                       key={certification.id}

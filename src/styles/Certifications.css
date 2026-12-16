@@ -1,0 +1,526 @@
+
+/* ========================================
+   PROFESSIONAL CERTIFICATIONS
+   ======================================== */
+
+.certifications-section {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.certifications-intro {
+  margin-bottom: 48px;
+}
+
+.certifications-title-accent {
+  color: var(--primary-light);
+}
+
+/* ========================================
+   DYNAMIC CERTIFICATION COUNTERS
+   ======================================== */
+
+.certification-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 56px;
+}
+
+.certification-stat {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+}
+
+.certification-stat > svg {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.earned-stat-icon {
+  color: var(--success);
+}
+
+.progress-stat-icon {
+  color: var(--warning);
+}
+
+.certification-stat-value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.certification-stat-label {
+  display: block;
+  margin-top: 12px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  line-height: 1.6;
+}
+
+/* ========================================
+   CERTIFICATION GROUPS
+   ======================================== */
+
+.certification-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.certification-group-heading {
+  margin-bottom: 24px;
+}
+
+.certification-group-heading > span {
+  color: var(--primary-light);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1.8px;
+}
+
+.certification-group-heading h3 {
+  margin-top: 10px;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 500;
+  letter-spacing: -1px;
+}
+
+.certification-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 24px;
+}
+
+.certification-grid > :only-child {
+  grid-column: 1 / -1;
+}
+
+/* ========================================
+   REUSABLE CREDENTIAL CARD
+   ======================================== */
+
+.credential-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 32px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  transition:
+    border-color var(--transition-normal),
+    box-shadow var(--transition-normal);
+}
+
+.credential-card::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: var(--credential-accent);
+  content: '';
+}
+
+.credential-card:hover {
+  border-color: var(--credential-accent);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+.credential-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+/* ========================================
+   CREDENTIAL EMBLEM
+   ======================================== */
+
+.credential-emblem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 8px;
+  width: 88px;
+  height: 88px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-light);
+  color: var(--credential-accent);
+}
+
+.credential-emblem > span {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.credential-emblem img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ========================================
+   CREDENTIAL IDENTITY
+   ======================================== */
+
+.credential-identity {
+  min-width: 0;
+}
+
+.credential-issuer {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.credential-identity h3 {
+  margin-bottom: 12px;
+  font-size: clamp(20px, 2.5vw, 28px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+}
+
+.credential-status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  color: var(--credential-accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.credential-description {
+  max-width: 850px;
+  margin-bottom: 28px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* ========================================
+   COMPETENCIES AND STUDY AREAS
+   ======================================== */
+
+.credential-competencies {
+  margin-bottom: 28px;
+}
+
+.credential-competencies-label {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1.2px;
+}
+
+.credential-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.credential-tags li {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.credential-tags li:hover {
+  color: var(--credential-accent);
+  border-color: var(--credential-accent);
+}
+
+/* ========================================
+   CREDENTIAL FOOTER
+   ======================================== */
+
+.credential-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.credential-footer-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--credential-accent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+  line-height: 1.6;
+}
+
+.credential-footer-label svg {
+  flex-shrink: 0;
+}
+
+.credential-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary-light);
+  font-size: 13px;
+  font-weight: 500;
+  transition: color var(--transition-fast);
+}
+
+.credential-link:hover {
+  color: var(--secondary);
+}
+
+/* ========================================
+   SECTION ENDNOTE
+   ======================================== */
+
+.certifications-endnote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 48px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.certifications-endnote svg {
+  flex-shrink: 0;
+  color: var(--primary-light);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 900px) {
+  .certification-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .certifications-intro {
+    margin-bottom: 32px;
+  }
+
+  .certification-stats {
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+
+  .certification-stat {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .certification-stat > svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .certification-stat-value {
+    font-size: 34px;
+  }
+
+  .certification-stat-label {
+    font-size: 9px;
+    letter-spacing: 0.5px;
+  }
+
+  .certification-groups {
+    gap: 36px;
+  }
+
+  .credential-card {
+    padding: 24px;
+  }
+
+  .credential-header {
+    gap: 16px;
+  }
+
+  .credential-emblem {
+    width: 64px;
+    height: 64px;
+    gap: 4px;
+  }
+
+  .credential-emblem svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .credential-emblem > span {
+    font-size: 10px;
+  }
+
+  .credential-identity h3 {
+    font-size: 19px;
+  }
+
+  .credential-tags li {
+    padding: 7px 10px;
+    font-size: 10px;
+  }
+
+  .credential-footer-label {
+    font-size: 9px;
+  }
+
+  .certifications-endnote {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+}
+
+@media (max-width: 380px) {
+  .credential-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .certification-stat {
+    padding: 16px;
+  }
+}
+
+/* ========================================
+   MICRO-CERTIFICATION SHOWCASE
+   ======================================== */
+
+.certification-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.micro-stat-icon {
+  color: var(--primary-light);
+}
+
+.certification-grid--micro-certifications {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.certification-grid--micro-certifications .credential-card {
+  padding: 24px;
+}
+
+.certification-grid--micro-certifications .credential-header {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.certification-grid--micro-certifications .credential-emblem {
+  width: 64px;
+  height: 64px;
+  color: var(--primary-light);
+}
+
+.certification-grid--micro-certifications .credential-card::before {
+  background: var(--primary);
+}
+
+.certification-grid--micro-certifications .credential-identity h3 {
+  font-size: 22px;
+}
+
+.certification-grid--micro-certifications .credential-status {
+  font-size: 10px;
+}
+
+.certification-grid--micro-certifications .credential-description {
+  font-size: 13px;
+}
+
+.certification-grid--micro-certifications .credential-tags li {
+  font-size: 10px;
+}
+
+.certification-grid--micro-certifications .credential-footer-label {
+  font-size: 9px;
+}
+
+@media (max-width: 1100px) {
+  .certification-grid--micro-certifications {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .certification-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .certification-stat {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .certification-grid--micro-certifications {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .certification-grid--micro-certifications .credential-header {
+    flex-direction: row;
+  }
+}
+
+@media (max-width: 380px) {
+  .certification-grid--micro-certifications .credential-header {
+    flex-direction: column;
+  }
+}

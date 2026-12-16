@@ -6,26 +6,11 @@ import Hero from './sections/Hero'
 import Projects from './sections/Projects'
 import About from './sections/About'
 import Skills from './sections/Skills'
+import Certifications from './sections/Certifications'
 
 import './App.css'
 
 const upcomingSections = [
-  {
-    id: 'skills',
-    number: '03',
-    eyebrow: 'TECHNICAL ARSENAL',
-    title: 'Built with purpose.',
-    description:
-      'A multidisciplinary toolkit spanning enterprise platforms, programming, databases, automation, and testing.',
-  },
-  {
-    id: 'certifications',
-    number: '04',
-    eyebrow: 'PROFESSIONAL CREDENTIALS',
-    title: 'Never stop learning.',
-    description:
-      'Industry certifications and continuous technical development.',
-  },
   {
     id: 'contact',
     number: '05',
@@ -56,6 +41,8 @@ function App() {
           <About />
 
           <Skills />
+
+          <Certifications />
 
            {upcomingSections.map((section) => (
             <section
