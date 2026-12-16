@@ -18,6 +18,7 @@ const navigationLinks = [
     href: '#certifications',
     number: '05',
   },
+  { label: 'Experience', href: '#experience', number: '06' },
 ]
 
 interface NavbarProps {

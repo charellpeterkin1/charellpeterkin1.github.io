@@ -7,13 +7,14 @@ import Projects from './sections/Projects'
 import About from './sections/About'
 import Skills from './sections/Skills'
 import Certifications from './sections/Certifications'
+import Experience from './sections/Experience'
 
 import './App.css'
 
 const upcomingSections = [
   {
     id: 'contact',
-    number: '05',
+    number: '06',
     eyebrow: 'ESTABLISH CONNECTION',
     title: "Let's build something.",
     description:
@@ -43,6 +44,8 @@ function App() {
           <Skills />
 
           <Certifications />
+
+          <Experience />
 
            {upcomingSections.map((section) => (
             <section

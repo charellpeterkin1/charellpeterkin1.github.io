@@ -23,6 +23,8 @@ import type {
   ExperienceCategory,
 } from '../data/experience'
 
+import '../styles/Experience.css'
+
 type ExperienceFilter = 'all' | ExperienceCategory
 
 const categoryIcons = {
