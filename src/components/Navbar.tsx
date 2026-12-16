@@ -7,18 +7,29 @@ import {
   Menu,
   X,
 } from 'lucide-react'
+
 import '../styles/Navbar.css'
+
 const navigationLinks = [
   { label: 'Home', href: '#home', number: '01' },
   { label: 'Work', href: '#projects', number: '02' },
-  { label: 'About', href: '#about', number: '03' },
-  { label: 'Skills', href: '#skills', number: '04' },
+  {
+    label: 'Engineering Lab',
+    href: '#engineering-lab',
+    number: '03',
+  },
+  { label: 'About', href: '#about', number: '04' },
+  { label: 'Skills', href: '#skills', number: '05' },
   {
     label: 'Certifications',
     href: '#certifications',
-    number: '05',
+    number: '06',
   },
-  { label: 'Experience', href: '#experience', number: '06' },
+  {
+    label: 'Experience',
+    href: '#experience',
+    number: '07',
+  },
 ]
 
 interface NavbarProps {
@@ -34,31 +45,60 @@ export default function Navbar({
 
   // Detect scrolling and update the active section.
   useEffect(() => {
+    const sections = [
+      ...navigationLinks.map((link) =>
+        link.href.slice(1)
+      ),
+      'contact',
+    ]
+
     function handleScroll() {
       setScrolled(window.scrollY > 30)
 
-      const sections = [
-        'home',
-        'projects',
-        'about',
-        'skills',
-        'certifications',
-      ]
+      const navbar = document.querySelector('.navbar')
+
+      const navbarHeight =
+        navbar?.getBoundingClientRect().height ?? 100
+
+      const scrollPadding =
+        parseFloat(
+          getComputedStyle(document.documentElement)
+            .scrollPaddingTop
+        ) || 0
+
+      const isAtBottom =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 5
+
+      if (isAtBottom) {
+        setActiveSection('contact')
+        return
+      }
 
       const current = [...sections]
         .reverse()
         .find((id) => {
           const section = document.getElementById(id)
 
+          if (!section) return false
+
+          const scrollMargin =
+            parseFloat(
+              getComputedStyle(section).scrollMarginTop
+            ) || 0
+
+          const offset =
+            Math.max(
+              navbarHeight,
+              scrollPadding + scrollMargin
+            ) + 15
+
           return (
-            section &&
-            section.getBoundingClientRect().top <= 150
+            section.getBoundingClientRect().top <= offset
           )
         })
 
-      if (current) {
-        setActiveSection(current)
-      }
+      setActiveSection(current ?? 'home')
     }
 
     handleScroll()
@@ -67,8 +107,13 @@ export default function Navbar({
       passive: true,
     })
 
+    window.addEventListener('resize', handleScroll)
+    window.addEventListener('hashchange', handleScroll)
+
     return () => {
       window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('resize', handleScroll)
+      window.removeEventListener('hashchange', handleScroll)
     }
   }, [])
 
@@ -87,9 +132,17 @@ export default function Navbar({
     }
   }, [])
 
+  // Close the mobile menu when navigating.
+  function handleNavigation(href: string) {
+    setActiveSection(href.slice(1))
+    setMenuOpen(false)
+  }
+
   return (
     <header
-      className={`navbar ${scrolled ? 'navbar-scrolled' : ''}`}
+      className={`navbar ${
+        scrolled ? 'navbar-scrolled' : ''
+      }`}
     >
       <div className="nav-container">
 
@@ -98,7 +151,7 @@ export default function Navbar({
           href="#home"
           className="brand"
           aria-label="Charell Peterkin home"
-          onClick={() => setMenuOpen(false)}
+          onClick={() => handleNavigation('#home')}
         >
           <span className="brand-symbol">
             CP<span>.</span>
@@ -132,20 +185,11 @@ export default function Navbar({
                 aria-current={
                   isActive ? 'location' : undefined
                 }
+                onClick={() =>
+                  handleNavigation(link.href)
+                }
               >
                 {link.label}
-
-                {isActive && (
-                  <motion.span
-                    className="nav-active-indicator"
-                    layoutId="active-navigation"
-                    transition={{
-                      type: 'spring',
-                      stiffness: 350,
-                      damping: 30,
-                    }}
-                  />
-                )}
               </a>
             )
           })}
@@ -166,7 +210,22 @@ export default function Navbar({
             </button>
           )}
 
-          <a href="#contact" className="nav-cta">
+          <a
+            href="#contact"
+            className={`nav-cta ${
+              activeSection === 'contact'
+                ? 'nav-cta-active'
+                : ''
+            }`}
+            aria-current={
+              activeSection === 'contact'
+                ? 'location'
+                : undefined
+            }
+            onClick={() =>
+              handleNavigation('#contact')
+            }
+          >
             Let's connect
             <ArrowUpRight size={15} />
           </a>
@@ -179,7 +238,9 @@ export default function Navbar({
             }
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
-            onClick={() => setMenuOpen(!menuOpen)}
+            onClick={() =>
+              setMenuOpen((previous) => !previous)
+            }
           >
             {menuOpen ? (
               <X size={25} />
@@ -203,34 +264,56 @@ export default function Navbar({
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.2 }}
           >
-            {navigationLinks.map((link, index) => (
-              <motion.a
-                key={link.href}
-                href={link.href}
-                className="mobile-nav-link"
-                initial={{ opacity: 0, x: -10 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: index * 0.04 }}
-                onClick={() => setMenuOpen(false)}
-              >
-                <span className="mobile-link-number">
-                  {link.number}
-                </span>
+            {navigationLinks.map((link, index) => {
+              const isActive =
+                activeSection === link.href.slice(1)
 
-                <span>{link.label}</span>
+              return (
+                <motion.a
+                  key={link.href}
+                  href={link.href}
+                  className={`mobile-nav-link ${
+                    isActive
+                      ? 'mobile-nav-link-active'
+                      : ''
+                  }`}
+                  aria-current={
+                    isActive ? 'location' : undefined
+                  }
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: index * 0.04 }}
+                  onClick={() =>
+                    handleNavigation(link.href)
+                  }
+                >
+                  <span className="mobile-link-number">
+                    {link.number}
+                  </span>
 
-                <ArrowUpRight size={18} />
-              </motion.a>
-            ))}
+                  <span>{link.label}</span>
+
+                  <ArrowUpRight size={18} />
+                </motion.a>
+              )
+            })}
 
             <a
               href="#contact"
               className="mobile-contact"
-              onClick={() => setMenuOpen(false)}
+              aria-current={
+                activeSection === 'contact'
+                  ? 'location'
+                  : undefined
+              }
+              onClick={() =>
+                handleNavigation('#contact')
+              }
             >
               Let's connect
               <ArrowUpRight size={18} />
             </a>
+
           </motion.nav>
         )}
       </AnimatePresence>

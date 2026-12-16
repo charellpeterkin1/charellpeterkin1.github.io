@@ -264,3 +264,16 @@
     display: none;
   }
 }
+.nav-cta-active {
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.35);
+  outline: 1px solid var(--primary-light);
+  outline-offset: 4px;
+}
+.mobile-nav-link-active {
+  color: var(--primary-light);
+  border-bottom-color: var(--primary);
+}
+
+.mobile-nav-link-active svg {
+  color: var(--primary-light);
+}
