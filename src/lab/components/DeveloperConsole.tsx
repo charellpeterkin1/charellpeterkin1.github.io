@@ -1,5 +1,5 @@
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import {
   Terminal,
@@ -9,6 +9,8 @@ import {
   Copy,
   Check,
   Trash2,
+  ArrowDown,
+  Radio,
 } from 'lucide-react'
 
 import type {
@@ -200,6 +202,62 @@ export default function DeveloperConsole({
   const [copyStatus, setCopyStatus] =
     useState<'idle' | 'copied' | 'error'>('idle')
 
+  const eventContainerRef =
+    useRef<HTMLDivElement>(null)
+
+  const [autoFollow, setAutoFollow] =
+    useState(true)
+
+  const eventCounts = {
+    error: events.filter(
+      (event) => event.level === 'error',
+    ).length,
+    warning: events.filter(
+      (event) => event.level === 'warning',
+    ).length,
+    success: events.filter(
+      (event) => event.level === 'success',
+    ).length,
+    info: events.filter(
+      (event) => event.level === 'info',
+    ).length,
+  }
+
+  useEffect(() => {
+    const container = eventContainerRef.current
+
+    if (
+      activeTab === 'events' &&
+      autoFollow &&
+      container
+    ) {
+      container.scrollTop = container.scrollHeight
+    }
+  }, [events, activeTab, autoFollow])
+
+  function handleEventScroll() {
+    const container = eventContainerRef.current
+
+    if (!container) return
+
+    const distanceFromBottom =
+      container.scrollHeight -
+      container.scrollTop -
+      container.clientHeight
+
+    setAutoFollow(distanceFromBottom <= 32)
+  }
+
+  function jumpToLatest() {
+    const container = eventContainerRef.current
+
+    if (container) {
+      container.scrollTop = container.scrollHeight
+    }
+
+    setAutoFollow(true)
+  }
+
   const code =
     activeTab === 'business_rule'
       ? businessRuleCode
@@ -228,6 +286,10 @@ export default function DeveloperConsole({
   function changeTab(tab: ConsoleTab) {
     setActiveTab(tab)
     setCopyStatus('idle')
+
+    if (tab === 'events') {
+      setAutoFollow(true)
+    }
   }
 
   return (
@@ -298,9 +360,37 @@ export default function DeveloperConsole({
             </span>
           </div>
 
+          {activeTab === 'events' && (
+            <div className="pulse-console-monitor">
+              <span className="pulse-console-live">
+                <Radio size={13} />
+                LIVE
+              </span>
+
+              <div className="pulse-console-counts">
+                {Object.entries(eventCounts).map(
+                  ([level, count]) => (
+                    <span
+                      key={level}
+                      className={
+                        `pulse-console-count ` +
+                        `pulse-console-count--${level}`
+                      }
+                    >
+                      {count} {level}
+                    </span>
+                  ),
+                )}
+              </div>
+            </div>
+          )}
+
           {activeTab === 'events' ? (
             <div
               className="pulse-terminal-events"
+              ref={eventContainerRef}
+              onScroll={handleEventScroll}
+              tabIndex={0}
               role="log"
               aria-label="Simulation system events"
             >
@@ -360,6 +450,32 @@ export default function DeveloperConsole({
             </span>
 
             <div>
+              {activeTab === 'events' && (
+                <>
+                  <span
+                    className={
+                      autoFollow
+                        ? 'pulse-console-follow pulse-console-follow--active'
+                        : 'pulse-console-follow'
+                    }
+                  >
+                    {autoFollow
+                      ? 'Auto-follow ON'
+                      : 'Auto-follow paused'}
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={jumpToLatest}
+                    aria-label="Jump to latest system event"
+                    title="Jump to latest event"
+                  >
+                    <ArrowDown size={14} />
+                    Latest
+                  </button>
+                </>
+              )}
+
               <button
                 type="button"
                 disabled={!code}
@@ -383,6 +499,7 @@ export default function DeveloperConsole({
                   onClick={() => {
                     onClearEvents()
                     setCopyStatus('idle')
+                    setAutoFollow(true)
                   }}
                 >
                   <Trash2 size={14} />
