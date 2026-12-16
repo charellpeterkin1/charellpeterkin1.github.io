@@ -13,6 +13,7 @@ import {
   ArrowUpRight,
   Code2,
   ChevronDown,
+  PlayCircle,
   Check,
 } from 'lucide-react'
 
@@ -35,6 +36,7 @@ export default function ProjectCard({
   project,
 }: ProjectCardProps) {
   const [expanded, setExpanded] = useState(false)
+  const [showVideo, setShowVideo] = useState(false)
 
   const ProjectIcon =
     projectIcons[project.id as keyof typeof projectIcons] || Code2
@@ -151,6 +153,53 @@ export default function ProjectCard({
             </ul>
           </div>
         </div>
+
+        {project.videoUrl && (
+          <div className="project-video-section">
+            <button
+              type="button"
+              className="project-video-button"
+              aria-expanded={showVideo}
+              aria-controls={`${project.id}-video`}
+              onClick={() => setShowVideo(!showVideo)}
+            >
+              <PlayCircle size={19} aria-hidden="true" />
+              {showVideo
+                ? 'Hide Application Demo'
+                : 'Watch Application Demo'}
+              <ChevronDown
+                size={16}
+                aria-hidden="true"
+              />
+            </button>
+
+            <div
+              id={`${project.id}-video`}
+              hidden={!showVideo}
+            >
+              {showVideo && (
+                <div className="project-video-container">
+                  <video
+                    controls
+                    playsInline
+                    preload="metadata"
+                    aria-label={`${project.name} application demonstration`}
+                  >
+                    <source
+                      src={project.videoUrl}
+                      type="video/mp4"
+                    />
+                    Your browser does not support video playback.
+                  </video>
+                  <p className="project-video-caption">
+                    Recorded demonstration of the original
+                    ServiceNow application.
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
 
         {(project.repositoryUrl || project.demoUrl) && (
           <div className="project-card-actions">

@@ -570,3 +570,57 @@
   }
 }
 
+
+/* ========================================
+   PROJECT VIDEO DEMONSTRATIONS
+   ======================================== */
+
+.project-video-section {
+  margin-top: 20px;
+  width: 100%;
+}
+
+.project-video-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--project-accent);
+  border-radius: var(--radius-md);
+  background: rgba(34, 211, 238, 0.05);
+  color: var(--project-accent);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.project-video-button:hover {
+  background: rgba(34, 211, 238, 0.12);
+}
+
+.project-video-container {
+  margin-top: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #080b13;
+}
+
+.project-video-container video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #000;
+}
+
+.project-video-caption {
+  padding: 12px;
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+

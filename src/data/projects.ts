@@ -20,6 +20,7 @@ export interface Project {
   demoUrl?: string
   demoLabel?: string
   imageUrl?: string
+  videoUrl?: string
 }
 
 export const projects: Project[] = [
@@ -74,6 +75,7 @@ export const projects: Project[] = [
     ],
     featured: true,
     accent: '#22d3ee',
+    videoUrl: `${import.meta.env.BASE_URL}projects/nexa-hr/nexa-hr-demo.mp4`,
   },
   {
     id: 'drift',
