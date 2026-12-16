@@ -9,6 +9,7 @@ import {
   Cpu,
 } from 'lucide-react'
 
+import GuidedDemo from '../lab/components/GuidedDemo'
 import CommandDashboard from '../lab/components/CommandDashboard'
 import TopologyMap from '../lab/components/TopologyMap'
 import CIInspector from '../lab/components/CIInspector'
@@ -88,6 +89,14 @@ export default function EngineeringLab() {
   ] = useState<string | null>(null)
 
   const [error, setError] = useState('')
+
+  const [demoIncidentId, setDemoIncidentId] =
+    useState<string | null>(null)
+
+  const demoIncident =
+    incidents.find(
+      (incident) => incident.id === demoIncidentId,
+    ) ?? null
 
   const currentCIs = useMemo(
     () =>
@@ -228,8 +237,10 @@ export default function EngineeringLab() {
           'Awaiting technical investigation and remediation.',
         ),
       ])
+      return incident
     } catch (caught) {
       reportError(caught)
+      return null
     }
   }
 
@@ -368,7 +379,51 @@ export default function EngineeringLab() {
     }
   }
 
+  function launchGuidedDemo() {
+    const existingIncident = incidents.find(
+      (incident) =>
+        incident.configurationItemId === 'ci-007' &&
+        isActiveIncident(incident),
+    )
+
+    if (existingIncident) {
+      setDemoIncidentId(existingIncident.id)
+      handleSelectIncident(existingIncident.id)
+      return
+    }
+
+    const incident = handleSimulateOutage('ci-007')
+
+    if (incident) {
+      setDemoIncidentId(incident.id)
+    }
+  }
+
+  function investigateGuidedDemo() {
+    if (!demoIncident) return
+
+    handleSelectIncident(demoIncident.id)
+
+    handleTransitionIncident(
+      demoIncident.id,
+      'in_progress',
+    )
+  }
+
+  function resolveGuidedDemo() {
+    if (!demoIncident) return
+
+    handleSelectIncident(demoIncident.id)
+
+    handleTransitionIncident(
+      demoIncident.id,
+      'resolved',
+      'Guided simulation: database availability restored, service dependencies validated, and infrastructure health recalculated.',
+    )
+  }
+
   function resetSimulation() {
+    setDemoIncidentId(null)
     setIncidents([])
     setEvents(initializeEvents())
     setSelectedCIId('ci-007')
@@ -475,6 +530,14 @@ export default function EngineeringLab() {
               </button>
             </div>
           )}
+
+          <GuidedDemo
+            incident={demoIncident}
+            onLaunch={launchGuidedDemo}
+            onInvestigate={investigateGuidedDemo}
+            onResolve={resolveGuidedDemo}
+            onDismiss={() => setDemoIncidentId(null)}
+          />
 
           <CommandDashboard metrics={metrics} />
 
