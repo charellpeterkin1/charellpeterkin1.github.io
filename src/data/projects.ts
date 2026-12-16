@@ -18,6 +18,7 @@ export interface Project {
   accent: string
   repositoryUrl?: string
   demoUrl?: string
+  demoLabel?: string
   imageUrl?: string
 }
 
@@ -46,6 +47,8 @@ export const projects: Project[] = [
     ],
     featured: true,
     accent: '#8b5cf6',
+    demoUrl: '#engineering-lab',
+    demoLabel: 'Launch Interactive Demo',
   },
   {
     id: 'nexa-hr',
@@ -92,6 +95,7 @@ export const projects: Project[] = [
     ],
     featured: true,
     accent: '#c084fc',
+    repositoryUrl: 'https://github.com/charellpeterkin1/drift-risk-evaluator',
   },
   {
     id: 'uat-billing',
@@ -113,6 +117,7 @@ export const projects: Project[] = [
     ],
     featured: false,
     accent: '#34d399',
+    repositoryUrl: 'https://github.com/charellpeterkin1/uat-billing-tests',
   },
   {
     id: 'qa-ecommerce',
@@ -134,6 +139,7 @@ export const projects: Project[] = [
     ],
     featured: false,
     accent: '#f59e0b',
+    repositoryUrl: 'https://github.com/charellpeterkin1/qa-ecommerce',
   },
   {
     id: 'cp-todo',
@@ -155,5 +161,6 @@ export const projects: Project[] = [
     ],
     featured: false,
     accent: '#60a5fa',
+    repositoryUrl: 'https://github.com/charellpeterkin1/cp-todo-app',
   },
 ]

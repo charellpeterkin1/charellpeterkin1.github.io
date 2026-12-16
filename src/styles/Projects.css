@@ -538,3 +538,35 @@
     transform: none;
   }
 }
+
+/* ========================================
+   PROJECT DEMONSTRATION LINKS
+   ======================================== */
+
+.project-demo-link {
+  color: var(--project-accent);
+  border: 1px solid var(--project-accent);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  transition:
+    background var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.project-demo-link:hover {
+  background: rgba(139, 92, 246, 0.10);
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.12);
+  transform: translateY(-2px);
+}
+
+.project-card-actions {
+  flex-wrap: wrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-demo-link:hover {
+    transform: none;
+  }
+}
+

@@ -170,11 +170,19 @@ export default function ProjectCard({
             {project.demoUrl && (
               <a
                 href={project.demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-link"
+                target={
+                  project.demoUrl.startsWith('#')
+                    ? undefined
+                    : '_blank'
+                }
+                rel={
+                  project.demoUrl.startsWith('#')
+                    ? undefined
+                    : 'noopener noreferrer'
+                }
+                className="project-link project-demo-link"
               >
-                View demo
+                {project.demoLabel || 'View demo'}
                 <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             )}
