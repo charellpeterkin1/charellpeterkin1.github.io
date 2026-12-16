@@ -1,56 +1,87 @@
 
-import { useState } from 'react'
 import type { CSSProperties } from 'react'
-import { motion, AnimatePresence } from 'motion/react'
-import {
-  BriefcaseBusiness,
-  Code2,
-  GraduationCap,
-  ChevronDown,
-  CalendarDays,
-  ArrowUpRight,
-  Check,
-  Layers,
-} from 'lucide-react'
+import { motion } from 'motion/react'
 
 import {
-  experience,
-  experienceCategoryLabels,
-} from '../data/experience'
+  BriefcaseBusiness,
+  GraduationCap,
+  CalendarDays,
+  MapPin,
+  Database,
+  Layers,
+  ShieldCheck,
+  Workflow,
+  Check,
+  ArrowUpRight,
+  Code2,
+} from 'lucide-react'
+
+import { experience } from '../data/experience'
 
 import type {
   Experience as ExperienceItem,
-  ExperienceCategory,
 } from '../data/experience'
 
 import '../styles/Experience.css'
 
-type ExperienceFilter = 'all' | ExperienceCategory
-
-const categoryIcons = {
-  professional: BriefcaseBusiness,
-  project: Code2,
-  education: GraduationCap,
+const professionalIcons = {
+  g3ms: Database,
+  particle3: Layers,
+  fema: ShieldCheck,
 }
 
-const filters: {
-  id: ExperienceFilter
-  label: string
-}[] = [
-  { id: 'all', label: 'All Experience' },
-  { id: 'professional', label: 'Professional' },
-  { id: 'project', label: 'Engineering Projects' },
-  { id: 'education', label: 'Technical Education' },
+const careerMetrics = [
+  {
+    value: '20+',
+    label: 'Workflows validated',
+    description: 'Application quality assurance',
+    icon: Workflow,
+    accent: '#c4b5fd',
+  },
+  {
+    value: '100+',
+    label: 'Products supported',
+    description: 'Digital production operations',
+    icon: Layers,
+    accent: '#22d3ee',
+  },
+  {
+    value: 'MongoDB',
+    label: 'Database support',
+    description: 'Record relationships & integrity',
+    icon: Database,
+    accent: '#4ade80',
+  },
 ]
 
-function ExperienceCard({
+function TechnologyTags({
+  technologies,
+}: {
+  technologies: string[]
+}) {
+  return (
+    <ul
+      className="experience-technologies"
+      aria-label="Technical skills"
+    >
+      {technologies.map((technology) => (
+        <li key={technology}>
+          {technology}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function ProfessionalCard({
   item,
 }: {
   item: ExperienceItem
 }) {
-  const [expanded, setExpanded] = useState(false)
-
-  const Icon = categoryIcons[item.category]
+  const Icon =
+    professionalIcons[
+      item.id as keyof typeof professionalIcons
+    ] ?? BriefcaseBusiness
 
   const accentStyle = {
     '--experience-accent': item.accent,
@@ -60,122 +91,121 @@ function ExperienceCard({
     <motion.article
       className="experience-timeline-item"
       style={accentStyle}
-      layout
       initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -12 }}
-      transition={{ duration: 0.3 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.4 }}
     >
       <div
         className="experience-timeline-marker"
         aria-hidden="true"
       >
-        <Icon size={20} />
+        <Icon size={21} />
       </div>
 
-      <div className="experience-card">
-
+      <div
+        className={`experience-card ${
+          item.featured
+            ? 'experience-card-featured'
+            : ''
+        }`}
+      >
         <div className="experience-card-header">
 
           <span className="experience-category">
-            {experienceCategoryLabels[item.category]}
+            {item.featured
+              ? 'Featured Technical Experience'
+              : 'Professional Experience'}
           </span>
 
           <span className="experience-period">
-            <CalendarDays size={14} aria-hidden="true" />
+            <CalendarDays
+              size={14}
+              aria-hidden="true"
+            />
             {item.period}
           </span>
 
         </div>
 
         <div className="experience-identity">
-
           <h3>{item.organization}</h3>
 
           <p className="experience-role">
             {item.role}
           </p>
 
+          {item.location && (
+            <p className="experience-location">
+              <MapPin
+                size={14}
+                aria-hidden="true"
+              />
+              {item.location}
+            </p>
+          )}
         </div>
 
         <p className="experience-description">
           {item.description}
         </p>
 
-        <ul
-          className="experience-technologies"
-          aria-label="Technologies"
-        >
-          {item.technologies.map((technology) => (
-            <li key={technology}>
-              {technology}
-            </li>
-          ))}
-        </ul>
+        {item.metrics && (
+          <div className="experience-impact-grid">
+            {item.metrics.map((metric) => (
+              <div
+                className="experience-impact-metric"
+                key={metric.label}
+              >
+                <strong>{metric.value}</strong>
+                <span>{metric.label}</span>
+              </div>
+            ))}
+          </div>
+        )}
 
-        <div className="experience-card-footer">
+        <div className="experience-contributions">
 
-          <button
-            type="button"
-            className="experience-expand-button"
-            aria-expanded={expanded}
-            aria-controls={`experience-details-${item.id}`}
-            onClick={() => setExpanded(!expanded)}
-          >
-            <span>
-              Technical Accomplishments
+          <h4>Key Contributions</h4>
+
+          <ul className="experience-highlights">
+            {item.highlights.map((highlight) => (
+              <li key={highlight}>
+                <Check
+                  size={16}
+                  aria-hidden="true"
+                />
+                <span>{highlight}</span>
+              </li>
+            ))}
+          </ul>
+
+        </div>
+
+        {item.brands && (
+          <div className="experience-brands">
+            <span className="experience-small-label">
+              SELECTED PROJECT BRANDS
             </span>
 
-            <motion.span
-              animate={{
-                rotate: expanded ? 180 : 0,
-              }}
-              transition={{ duration: 0.2 }}
-            >
-              <ChevronDown
-                size={18}
-                aria-hidden="true"
-              />
-            </motion.span>
-
-          </button>
-
-          <div
-            id={`experience-details-${item.id}`}
-            hidden={!expanded}
-          >
-            <ul className="experience-highlights">
-
-              {item.highlights.map((highlight) => (
-                <li key={highlight}>
-                  <Check
-                    size={15}
-                    aria-hidden="true"
-                  />
-
-                  <span>{highlight}</span>
-                </li>
+            <div className="experience-brand-list">
+              {item.brands.map((brand) => (
+                <span key={brand}>
+                  {brand}
+                </span>
               ))}
-
-            </ul>
+            </div>
           </div>
+        )}
 
-          {item.organizationUrl && (
-            <a
-              className="experience-external-link"
-              href={item.organizationUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learn More
+        <div className="experience-card-footer">
+          <span className="experience-small-label">
+            TECHNOLOGIES & COMPETENCIES
+          </span>
 
-              <ArrowUpRight
-                size={15}
-                aria-hidden="true"
-              />
-            </a>
-          )}
-
+          <TechnologyTags
+            technologies={item.technologies}
+          />
         </div>
 
       </div>
@@ -183,36 +213,79 @@ function ExperienceCard({
   )
 }
 
-export default function Experience() {
-  const [activeFilter, setActiveFilter] =
-    useState<ExperienceFilter>('all')
+function EducationCard({
+  item,
+}: {
+  item: ExperienceItem
+}) {
+  const accentStyle = {
+    '--experience-accent': item.accent,
+  } as CSSProperties
 
-  const availableFilters = filters.filter(
-    (filter) =>
-      filter.id === 'all' ||
-      experience.some(
-        (item) => item.category === filter.id
-      )
+  return (
+    <motion.article
+      className="experience-education-card"
+      style={accentStyle}
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.35 }}
+    >
+      <div className="experience-education-header">
+
+        <div className="experience-education-icon">
+          <GraduationCap
+            size={21}
+            aria-hidden="true"
+          />
+        </div>
+
+        <span className="experience-period">
+          {item.period}
+        </span>
+
+      </div>
+
+      <h4>{item.organization}</h4>
+
+      <p className="experience-role">
+        {item.role}
+      </p>
+
+      <p className="experience-education-description">
+        {item.description}
+      </p>
+
+      <TechnologyTags
+        technologies={item.technologies}
+      />
+
+      {item.organizationUrl && (
+        <a
+          className="experience-external-link"
+          href={item.organizationUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Learn More
+          <ArrowUpRight size={14} />
+        </a>
+      )}
+
+    </motion.article>
   )
+}
 
-  const filteredExperience =
-    activeFilter === 'all'
-      ? experience
-      : experience.filter(
-          (item) => item.category === activeFilter
-        )
+export default function Experience() {
+  const professionalExperience =
+    experience.filter(
+      (item) => item.category === 'professional',
+    )
 
-  const projectCount = experience.filter(
-    (item) => item.category === 'project'
-  ).length
-
-  const educationCount = experience.filter(
-    (item) => item.category === 'education'
-  ).length
-
-  const professionalCount = experience.filter(
-    (item) => item.category === 'professional'
-  ).length
+  const technicalEducation =
+    experience.filter(
+      (item) => item.category === 'education',
+    )
 
   return (
     <section
@@ -229,147 +302,130 @@ export default function Experience() {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-
           <p className="section-eyebrow">
-            05 / PROFESSIONAL JOURNEY
+            CAREER / PROFESSIONAL JOURNEY
           </p>
 
           <h2
             id="experience-heading"
             className="section-title"
           >
-            Experience that{' '}
+            Professional{' '}
             <span className="experience-gradient">
-              shapes innovation.
+              Experience.
             </span>
           </h2>
 
           <p className="section-description">
-            A journey through enterprise technology,
-            software engineering, application development,
-            and continuous professional growth.
+            A multidisciplinary technology background
+            spanning application quality assurance,
+            database integrity, digital production,
+            and enterprise application development.
           </p>
-
         </motion.div>
 
         <div className="experience-stats">
+          {careerMetrics.map((metric) => {
+            const Icon = metric.icon
 
-          {professionalCount > 0 && (
-            <div className="experience-stat">
-              <BriefcaseBusiness
-                size={24}
-                aria-hidden="true"
-              />
-
-              <div>
-                <span className="experience-stat-value">
-                  {String(professionalCount).padStart(2, '0')}
-                </span>
-
-                <span className="experience-stat-label">
-                  Professional Roles
-                </span>
-              </div>
-            </div>
-          )}
-
-          <div className="experience-stat">
-            <Code2 size={24} aria-hidden="true" />
-
-            <div>
-              <span className="experience-stat-value">
-                {String(projectCount).padStart(2, '0')}
-              </span>
-
-              <span className="experience-stat-label">
-                Featured Engineering Projects
-              </span>
-            </div>
-          </div>
-
-          <div className="experience-stat">
-            <GraduationCap
-              size={24}
-              aria-hidden="true"
-            />
-
-            <div>
-              <span className="experience-stat-value">
-                {String(educationCount).padStart(2, '0')}
-              </span>
-
-              <span className="experience-stat-label">
-                Technical Learning Programs
-              </span>
-            </div>
-          </div>
-
-        </div>
-
-        <div className="experience-toolbar">
-
-          <div
-            className="experience-filters"
-            role="group"
-            aria-label="Filter experience"
-          >
-            {availableFilters.map((filter) => (
-              <button
-                key={filter.id}
-                type="button"
-                className={`experience-filter ${
-                  activeFilter === filter.id
-                    ? 'active'
-                    : ''
-                }`}
-                aria-pressed={
-                  activeFilter === filter.id
-                }
-                onClick={() =>
-                  setActiveFilter(filter.id)
-                }
+            return (
+              <div
+                className="experience-stat"
+                key={metric.label}
+                style={{
+                  '--experience-accent':
+                    metric.accent,
+                } as CSSProperties}
               >
-                {filter.label}
-              </button>
-            ))}
-          </div>
+                <Icon
+                  size={27}
+                  aria-hidden="true"
+                />
 
-          <div
-            className="experience-result-count"
-            aria-live="polite"
-          >
-            <Layers size={16} aria-hidden="true" />
+                <div>
+                  <strong className="experience-stat-value">
+                    {metric.value}
+                  </strong>
 
-            {filteredExperience.length}{' '}
-            {filteredExperience.length === 1
-              ? 'experience'
-              : 'experiences'}
-          </div>
+                  <span className="experience-stat-label">
+                    {metric.label}
+                  </span>
 
+                  <p className="experience-stat-description">
+                    {metric.description}
+                  </p>
+                </div>
+              </div>
+            )
+          })}
         </div>
 
-        <motion.div
-          className="experience-timeline"
-          layout
-        >
-          <AnimatePresence initial={false}>
-            {filteredExperience.map((item) => (
-              <ExperienceCard
+        <div className="experience-subheading">
+          <BriefcaseBusiness
+            size={20}
+            aria-hidden="true"
+          />
+          <h3>Career History</h3>
+          <span>
+            {professionalExperience.length} roles
+          </span>
+        </div>
+
+        <div className="experience-timeline">
+          {professionalExperience.map((item) => (
+            <ProfessionalCard
+              key={item.id}
+              item={item}
+            />
+          ))}
+        </div>
+
+        <div className="experience-education-section">
+
+          <div className="experience-education-intro">
+
+            <p className="section-eyebrow">
+              CONTINUOUS PROFESSIONAL DEVELOPMENT
+            </p>
+
+            <h3>
+              Technical Education
+              <span className="experience-gradient">
+                {' '}& Development.
+              </span>
+            </h3>
+
+            <p>
+              Specialized technical training and
+              academic development supporting my
+              progression into enterprise application
+              development and software engineering.
+            </p>
+
+          </div>
+
+          <div className="experience-education-grid">
+            {technicalEducation.map((item) => (
+              <EducationCard
                 key={item.id}
                 item={item}
               />
             ))}
-          </AnimatePresence>
-        </motion.div>
+          </div>
+
+        </div>
 
         <div className="experience-endnote">
-          <span
-            className="experience-status-dot"
+          <Code2
+            size={19}
             aria-hidden="true"
           />
 
-          Continuously learning. Building with purpose.
-          Engineering what comes next.
+          <span>
+            Combining professional experience with
+            continuous technical development to build
+            reliable, thoughtful enterprise solutions.
+          </span>
         </div>
 
       </div>
