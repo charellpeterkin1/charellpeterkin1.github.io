@@ -1181,3 +1181,326 @@
     transition: none;
   }
 }
+
+/* ========================================
+   WORKFLOW AUTOMATION ENGINE
+   ======================================== */
+
+.pulse-workflow {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.pulse-workflow-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.pulse-workflow-header > svg {
+  color: var(--primary-light);
+  flex-shrink: 0;
+}
+
+.pulse-workflow-header h3 {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 22px;
+}
+
+.pulse-workflow-header p {
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 6px;
+}
+
+.pulse-workflow-body {
+  padding: 24px;
+}
+
+/* Workflow execution summary */
+
+.pulse-workflow-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.pulse-workflow-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  background: var(--surface-light);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.pulse-workflow-summary span {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.pulse-workflow-summary strong {
+  color: var(--primary-light);
+  font-family: var(--font-display);
+  font-size: 17px;
+}
+
+.pulse-workflow-summary .pulse-workflow-complete {
+  color: #4ade80;
+}
+
+.pulse-workflow-progress {
+  height: 6px;
+  background: #283147;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.pulse-workflow-progress > div {
+  height: 100%;
+  background: var(--gradient);
+  background-color: var(--primary);
+  border-radius: 20px;
+  transition: width 400ms ease;
+}
+
+.pulse-workflow-reference {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0;
+  margin-top: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.pulse-workflow-reference span {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.pulse-workflow-reference strong {
+  color: var(--primary-light);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+/* Workflow execution steps */
+
+.pulse-workflow-steps {
+  display: flex;
+  flex-direction: column;
+  margin-top: 24px;
+}
+
+.pulse-workflow-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  padding-bottom: 18px;
+}
+
+.pulse-workflow-step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 38px;
+  bottom: 0;
+  left: 18px;
+  width: 2px;
+  background: #35435b;
+}
+
+.pulse-workflow-step--completed:not(:last-child)::before {
+  background: rgba(74, 222, 128, 0.5);
+}
+
+.pulse-workflow-marker {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface-light);
+  color: var(--text-muted);
+  z-index: 1;
+}
+
+.pulse-workflow-step--completed .pulse-workflow-marker {
+  background: #10271e;
+  border-color: rgba(74, 222, 128, 0.35);
+  color: #4ade80;
+}
+
+.pulse-workflow-step--running .pulse-workflow-marker {
+  background: #251c40;
+  border-color: var(--primary);
+  color: var(--primary-light);
+  box-shadow: 0 0 16px rgba(139, 92, 246, 0.2);
+}
+
+.pulse-workflow-step--paused .pulse-workflow-marker {
+  background: #292313;
+  border-color: rgba(251, 191, 36, 0.35);
+  color: #fbbf24;
+}
+
+/* Workflow action cards */
+
+.pulse-workflow-card {
+  padding: 16px;
+  background: var(--surface-light);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.pulse-workflow-step--completed .pulse-workflow-card {
+  border-color: rgba(74, 222, 128, 0.18);
+}
+
+.pulse-workflow-step--running .pulse-workflow-card {
+  border-color: var(--primary);
+}
+
+.pulse-workflow-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.pulse-workflow-type {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.7px;
+}
+
+.pulse-workflow-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+}
+
+.pulse-workflow-status--pending {
+  color: var(--text-muted);
+}
+
+.pulse-workflow-status--completed {
+  color: #4ade80;
+}
+
+.pulse-workflow-status--running {
+  color: var(--primary-light);
+}
+
+.pulse-workflow-status--paused {
+  color: #fbbf24;
+}
+
+.pulse-workflow-card h4 {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 15px;
+  line-height: 1.4;
+  margin-bottom: 7px;
+}
+
+.pulse-workflow-card p {
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Workflow action output */
+
+.pulse-workflow-output {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-left: 2px solid var(--primary);
+  background: rgba(7, 9, 15, 0.5);
+  border-radius: 0 5px 5px 0;
+}
+
+.pulse-workflow-output > span {
+  display: block;
+  color: var(--primary-light);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  margin-bottom: 5px;
+}
+
+.pulse-workflow-output p {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.pulse-workflow-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  background: rgba(139, 92, 246, 0.05);
+  border: 1px solid rgba(139, 92, 246, 0.15);
+  border-radius: 8px;
+  color: var(--text-muted);
+}
+
+.pulse-workflow-disclaimer svg {
+  flex-shrink: 0;
+  color: var(--primary-light);
+}
+
+.pulse-workflow-disclaimer p {
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+  .pulse-workflow-header,
+  .pulse-workflow-body {
+    padding: 18px;
+  }
+
+  .pulse-workflow-step {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .pulse-workflow-marker {
+    width: 34px;
+    height: 34px;
+  }
+
+  .pulse-workflow-step:not(:last-child)::before {
+    left: 16px;
+    top: 34px;
+  }
+
+  .pulse-workflow-card {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-workflow-progress > div {
+    transition: none;
+  }
+}
