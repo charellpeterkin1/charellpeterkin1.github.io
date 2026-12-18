@@ -9,6 +9,7 @@ import {
   Target,
   Award,
   ArrowUpRight,
+  FileText,
 } from 'lucide-react'
 
 import {
@@ -118,6 +119,22 @@ function CertificationCard({
       <div className="credential-footer">
 
         {certification.status === 'earned' &&
+          certification.certificateUrl && (
+            <a
+              href={certification.certificateUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="credential-link credential-certificate-link"
+              aria-label={`View ${certification.name} certificate (PDF)`}
+            >
+              <FileText size={16} aria-hidden="true" />
+              View Certificate
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          )}
+
+
+        {certification.status === 'earned' &&
           certification.credentialUrl && (
             <a
               href={certification.credentialUrl}
@@ -207,13 +224,13 @@ const microCertifications = certifications.filter(
     {
       id: 'in-progress',
       title: 'Certifications in Progress',
-      label: '02 / ACTIVE LEARNING',
+      label: '03 / ACTIVE LEARNING',
       items: inProgress,
     },
     {
       id: 'planned',
       title: 'Future Certifications',
-      label: '03 / LEARNING ROADMAP',
+      label: '04 / LEARNING ROADMAP',
       items: planned,
     },
   ]

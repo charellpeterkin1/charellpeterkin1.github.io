@@ -22,6 +22,7 @@ export interface Certification {
   earnedDate?: string
   examDate?: string
   credentialId?: string
+  certificateUrl?: string
   credentialUrl?: string
   badgeUrl?: string
 }
@@ -29,12 +30,13 @@ export interface Certification {
 export const certifications: Certification[] = [
   {
     id: 'servicenow-csa',
+    certificateUrl: `${import.meta.env.BASE_URL}certifications/servicenow-csa.pdf`,
     name: 'Certified System Administrator',
     abbreviation: 'CSA',
     issuer: 'ServiceNow',
     category: 'professional',
     status: 'earned',
-    earnedDate: '2026',
+    earnedDate: 'November 2026',
     description:
       'Professional certification demonstrating foundational knowledge of ServiceNow platform administration, configuration, data management, and workflow automation.',
     competencies: [
@@ -69,6 +71,7 @@ export const certifications: Certification[] = [
   
   {
     id: 'servicenow-agentic-ai-executive',
+    certificateUrl: `${import.meta.env.BASE_URL}certifications/servicenow-agentic-ai.pdf`,
     name: 'Agentic AI Executive',
     issuer: 'ServiceNow',
     category: 'micro-certification',
@@ -85,6 +88,7 @@ export const certifications: Certification[] = [
   },
   {
     id: 'servicenow-flows',
+    certificateUrl: `${import.meta.env.BASE_URL}certifications/servicenow-flows.pdf`,
     name: 'Flows',
     issuer: 'ServiceNow',
     category: 'micro-certification',
@@ -101,6 +105,7 @@ export const certifications: Certification[] = [
   },
   {
     id: 'servicenow-welcome',
+    certificateUrl: `${import.meta.env.BASE_URL}certifications/servicenow-welcome.pdf`,
     name: 'Welcome to ServiceNow',
     issuer: 'ServiceNow',
     category: 'micro-certification',
