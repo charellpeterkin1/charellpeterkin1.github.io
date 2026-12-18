@@ -133,3 +133,57 @@ section[id] {
   }
 
 }
+
+/* PULSE asynchronous loading state */
+
+.engineering-lab-fallback {
+  min-height: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 80px 24px;
+  text-align: center;
+  scroll-margin-top: 90px;
+  background: var(--color-background, #07090f);
+}
+
+.lab-loading-indicator {
+  width: 56px;
+  height: 56px;
+  border: 3px solid rgba(139, 92, 246, 0.15);
+  border-top-color: #22d3ee;
+  border-radius: 50%;
+  animation: lab-initialize 1s linear infinite;
+}
+
+.lab-loading-label {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: #22d3ee;
+}
+
+.engineering-lab-fallback h2 {
+  font-family: var(--font-display, sans-serif);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  color: #f8fafc;
+}
+
+.engineering-lab-fallback p {
+  color: #a1aabd;
+  font-size: 0.9rem;
+}
+
+@keyframes lab-initialize {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-loading-indicator {
+    animation: none;
+  }
+}
