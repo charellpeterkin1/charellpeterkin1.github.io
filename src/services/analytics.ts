@@ -76,8 +76,10 @@ export function initializeAnalytics(): void {
     analyticsWindow.dataLayer =
       analyticsWindow.dataLayer || []
 
-    analyticsWindow.gtag = function (...args: unknown[]) {
-      analyticsWindow.dataLayer?.push(args)
+    // Preserve Google's conventional gtag command format.
+    analyticsWindow.gtag = function () {
+      // eslint-disable-next-line prefer-rest-params
+      analyticsWindow.dataLayer?.push(arguments)
     }
 
     analyticsWindow.gtag('consent', 'default', {
