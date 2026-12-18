@@ -1,40 +1,38 @@
-
 <svg xmlns="http://www.w3.org/2000/svg"
      viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="brand"
+      x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c4b5fd"/>
+      <stop offset="55%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
 
-  <rect
-    width="64"
-    height="64"
-    rx="14"
-    fill="#07090f"
-  />
+  <rect x="1" y="1"
+        width="62" height="62"
+        rx="14"
+        fill="#0d111c"
+        stroke="#8b5cf6"
+        stroke-opacity=".6"/>
 
-  <rect
-    x="1"
-    y="1"
-    width="62"
-    height="62"
-    rx="13"
-    fill="none"
-    stroke="#8b5cf6"
-    stroke-opacity="0.5"
-  />
+  <path d="M29 21 H21 Q14 21 14 28
+           V36 Q14 43 21 43 H29
+           M35 43 V21 H44
+           Q51 21 51 28
+           Q51 35 44 35 H35"
+        stroke="url(#brand)"
+        stroke-width="4.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        fill="none"/>
 
-  <text
-    x="7"
-    y="42"
-    font-family="Arial, sans-serif"
-    font-size="30"
-    font-weight="bold"
-    letter-spacing="-3"
-    fill="#f8fafc"
-  >CP</text>
+  <path d="M8 15 H17 L23 9
+           M41 55 L47 49 H56"
+        stroke="#22d3ee"
+        stroke-width="1.4"
+        fill="none"/>
 
-  <circle
-    cx="53"
-    cy="39"
-    r="4"
-    fill="#8b5cf6"
-  />
-
+  <circle cx="8" cy="15" r="2" fill="#22d3ee"/>
+  <circle cx="56" cy="49" r="2" fill="#22d3ee"/>
 </svg>
