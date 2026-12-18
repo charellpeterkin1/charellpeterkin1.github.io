@@ -1,3 +1,4 @@
+import { trackEvent } from '../services/analytics'
 
 import type { CSSProperties } from 'react'
 import { motion } from 'motion/react'
@@ -48,6 +49,9 @@ function ContactCard({
     <motion.a
       className="contact-card"
       href={method.href}
+      onClick={() => trackEvent('contact_click', {
+        contact_method: method.id,
+      })}
       download={
         method.id === 'resume'
           ? resumeFilename

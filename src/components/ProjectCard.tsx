@@ -1,3 +1,4 @@
+import { trackEvent } from '../services/analytics'
 
 import { useState } from 'react'
 import type { CSSProperties } from 'react'
@@ -131,7 +132,14 @@ export default function ProjectCard({
             className="project-details-toggle"
             aria-expanded={expanded}
             aria-controls={detailsId}
-            onClick={() => setExpanded(!expanded)}
+            onClick={() => {
+              if (!expanded) {
+                trackEvent('project_expand', {
+                  project_id: project.id,
+                })
+              }
+              setExpanded(!expanded)
+            }}
           >
             <span>Engineering highlights</span>
 
@@ -180,6 +188,11 @@ export default function ProjectCard({
               {showVideo && (
                 <div className="project-video-container">
                   <video
+                    onPlay={() => {
+                      trackEvent('nexa_demo_play', {
+                        project_id: project.id,
+                      })
+                    }}
                     controls
                     playsInline
                     preload="metadata"
@@ -206,6 +219,9 @@ export default function ProjectCard({
             {project.repositoryUrl && (
               <a
                 href={project.repositoryUrl}
+                onClick={() => trackEvent('repository_click', {
+                  project_id: project.id,
+                })}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="project-link"
@@ -219,6 +235,9 @@ export default function ProjectCard({
             {project.demoUrl && (
               <a
                 href={project.demoUrl}
+                onClick={() => trackEvent('pulse_launch', {
+                  source: 'project_card',
+                })}
                 target={
                   project.demoUrl.startsWith('#')
                     ? undefined

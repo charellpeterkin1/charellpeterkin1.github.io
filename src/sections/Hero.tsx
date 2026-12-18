@@ -1,3 +1,4 @@
+import { trackEvent } from '../services/analytics'
 
 import { motion } from 'motion/react'
 import {
@@ -103,6 +104,9 @@ export default function Hero() {
 
               <motion.a
                   href="#engineering-lab"
+                  onClick={() => trackEvent('pulse_launch', {
+                    source: 'hero',
+                  })}
                   className="hero-primary-button"
                   whileHover={{ y: -3 }}
                   whileTap={{ scale: 0.98 }}
@@ -146,6 +150,10 @@ export default function Hero() {
 
               <a
                 href="https://github.com/charellpeterkin1"
+                onClick={() => trackEvent('repository_click', {
+                  source: 'hero',
+                  destination: 'github_profile',
+                })}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub profile"
@@ -156,6 +164,9 @@ export default function Hero() {
 
               <a
                 href="#contact"
+                onClick={() => trackEvent('contact_section_open', {
+                  source: 'hero',
+                })}
                 aria-label="Professional networking information"
                 className="hero-social"
               >

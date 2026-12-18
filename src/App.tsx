@@ -3,6 +3,7 @@ import { MotionConfig } from 'motion/react'
 
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import AnalyticsConsent from './components/AnalyticsConsent'
 
 import Hero from './sections/Hero'
 import Projects from './sections/Projects'
@@ -62,6 +63,7 @@ export default function App() {
       </main>
 
       <Footer />
+      <AnalyticsConsent />
     </MotionConfig>
   )
 }

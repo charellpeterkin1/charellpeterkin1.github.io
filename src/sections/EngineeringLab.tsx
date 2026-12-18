@@ -1,3 +1,4 @@
+import { trackEvent } from '../services/analytics'
 
 import { useMemo, useState } from 'react'
 
@@ -237,6 +238,13 @@ export default function EngineeringLab() {
           'Awaiting technical investigation and remediation.',
         ),
       ])
+      trackEvent('outage_simulated', {
+        configuration_item: ciId,
+        risk_score: incident.riskScore,
+        priority: incident.priority,
+        affected_ci_count: incident.affectedCIIds.length,
+      })
+
       return incident
     } catch (caught) {
       reportError(caught)
@@ -374,6 +382,21 @@ export default function EngineeringLab() {
       }
 
       appendEvents(newEvents)
+
+      trackEvent('incident_transition', {
+        previous_state: incident.state,
+        next_state: nextState,
+        priority: updatedIncident.priority,
+      })
+
+      if (nextState === 'resolved') {
+        trackEvent('incident_resolved', {
+          priority: updatedIncident.priority,
+          risk_score: updatedIncident.riskScore,
+          affected_ci_count:
+            updatedIncident.affectedCIIds.length,
+        })
+      }
     } catch (caught) {
       reportError(caught)
     }
@@ -389,6 +412,12 @@ export default function EngineeringLab() {
     if (existingIncident) {
       setDemoIncidentId(existingIncident.id)
       handleSelectIncident(existingIncident.id)
+
+      trackEvent('guided_demo_launch', {
+        scenario: 'database_outage',
+        reused_incident: true,
+      })
+
       return
     }
 
@@ -396,6 +425,11 @@ export default function EngineeringLab() {
 
     if (incident) {
       setDemoIncidentId(incident.id)
+
+      trackEvent('guided_demo_launch', {
+        scenario: 'database_outage',
+        reused_incident: false,
+      })
     }
   }
 
